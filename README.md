@@ -1,6 +1,6 @@
 # Query-Aware Database Operating System for Intelligent Resource Management
 
-**Team: THE INVINCIBLES** — Rachna Bhandari (Lead), Dipesh, Lalita Bohra, Komal Pandey
+**Team: THE INVINCIBLES** — Rachna Bhandari, Dipesh, Lalita Bohra, Komal Pandey
 
 A Python + MySQL simulator that makes an "operating system" aware of what a SQL query needs
 *before* running it. Each query is analysed with MySQL `EXPLAIN`, labelled **LIGHT / MEDIUM / HEAVY**,
