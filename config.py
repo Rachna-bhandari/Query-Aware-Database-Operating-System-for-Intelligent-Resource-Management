@@ -3,7 +3,7 @@ import mysql.connector
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "",            # XAMPP default is empty
+    "password": "",
     "database": "query_os_db",
 }
 

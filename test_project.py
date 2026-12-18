@@ -10,7 +10,7 @@ def test_classify():
     assert classify(100000) == "HEAVY"
 
 def test_priority_runs_light_first():
-    tasks = [make_task(1, 3, 100), make_task(2, 1, 5)]   # heavy arrives first
+    tasks = [make_task(1, 3, 100), make_task(2, 1, 5)]
     order = [t["id"] for t in priority_schedule(tasks)]
     assert order == [2, 1]
 

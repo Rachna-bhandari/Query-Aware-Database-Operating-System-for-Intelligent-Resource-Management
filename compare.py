@@ -1,5 +1,5 @@
 import matplotlib
-matplotlib.use("Agg")          # draw without opening a window
+matplotlib.use("Agg")
 import pandas as pd
 import matplotlib.pyplot as plt
 from config import get_connection

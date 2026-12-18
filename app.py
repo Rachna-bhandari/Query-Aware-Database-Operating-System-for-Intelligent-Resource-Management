@@ -7,13 +7,11 @@ from queries import SAMPLE_QUERIES
 
 st.set_page_config(page_title="Query-Aware Database OS", page_icon="🗄️", layout="wide")
 
-# ---------- colours and labels (used everywhere, so they stay consistent) ----------
 LEVEL_COLORS = {"LIGHT": "#16a34a", "MEDIUM": "#d97706", "HEAVY": "#dc2626"}
 LEVEL_LABELS = {"LIGHT": "🟢 LIGHT", "MEDIUM": "🟠 MEDIUM", "HEAVY": "🔴 HEAVY"}
 SCHEDULERS = ["FCFS", "Query-Aware"]
 SCHEDULER_COLORS = ["#94a3b8", "#1d4ed8"]
 
-# ---------- a little CSS for a cleaner look ----------
 st.markdown("""
 <style>
 .block-container {padding-top: 2rem; max-width: 1300px;}
@@ -25,7 +23,6 @@ div[data-testid="stMetric"] {
 """, unsafe_allow_html=True)
 
 
-# ---------- helper functions ----------
 def percent_better(old, new):
     if old == 0:
         return 0
@@ -40,7 +37,6 @@ def to_table(timeline, scheduler_name):
 
 
 def bigger_chart_text(chart):
-    """Make axis, legend and facet labels easier to read."""
     return (chart
             .configure_axis(labelFontSize=14, titleFontSize=15)
             .configure_legend(labelFontSize=14, titleFontSize=15)
@@ -48,7 +44,6 @@ def bigger_chart_text(chart):
 
 
 def timeline_chart(fcfs_df, smart_df):
-    """Gantt chart: one bar per query, FCFS on top, Query-Aware below."""
     df = pd.concat([fcfs_df, smart_df])
     df = df[["scheduler", "id", "level", "start", "end", "waiting", "sql"]].copy()
     df["middle"] = (df["start"] + df["end"]) / 2
@@ -73,7 +68,6 @@ def timeline_chart(fcfs_df, smart_df):
 
 
 def metric_charts(fcfs_sum, smart_sum):
-    """Four small bar charts, one per metric."""
     names = {"total_time": "Total time (ms)", "avg_waiting": "Avg waiting (ms)",
              "avg_turnaround": "Avg turnaround (ms)", "avg_memory": "Avg memory (MB)"}
     rows = []
@@ -114,7 +108,6 @@ def show_query_table(df, hide_scheduler_columns=False):
     )
 
 
-# ---------- sidebar: settings ----------
 with st.sidebar:
     st.header("Scheduler settings")
     st.caption("Change these, then run the simulation again.")
@@ -127,13 +120,11 @@ with st.sidebar:
     st.caption("Query-aware memory: LIGHT 10 MB, MEDIUM 50 MB, HEAVY 150 MB")
 
 
-# ---------- header ----------
 st.title("Query-Aware Database Operating System")
 st.markdown('<p class="subtitle">Every query is analysed with MySQL EXPLAIN before it runs. '
             'Light queries go first, heavy ones last. Compare that with plain first-come-first-served.</p>',
             unsafe_allow_html=True)
 
-# ---------- choose the workload ----------
 st.subheader("1. Choose queries")
 selected = st.multiselect("Sample queries", SAMPLE_QUERIES, default=SAMPLE_QUERIES,
                           help="Remove any query you don't want to include.")
@@ -156,7 +147,6 @@ if st.button("Run simulation", type="primary"):
             st.session_state.pop("result", None)
             st.error(f"Could not run the simulation. {error}")
 
-# ---------- show results (kept in session_state, so they stay while you click around) ----------
 if "result" in st.session_state:
     fcfs, smart, fcfs_sum, smart_sum = st.session_state["result"]
     fcfs_df = to_table(fcfs, "FCFS")
