@@ -117,7 +117,7 @@ with st.sidebar:
     fcfs_memory = st.slider("FCFS memory per query (MB)", 10, 200, 100, step=10)
 
     st.divider()
-    st.caption("Query-aware memory: LIGHT 10 MB, MEDIUM 50 MB, HEAVY 150 MB")
+    st.caption("Query-aware memory: LIGHT 20 MB, MEDIUM 60 MB, HEAVY 170 MB")
 
 
 st.title("Query-Aware Database Operating System")
@@ -211,9 +211,9 @@ if "result" in st.session_state:
 
 | Level | Estimated rows | Priority | Memory (query-aware) |
 |---|---|---|---|
-| 🟢 LIGHT | below {light_limit:,} | 1 (first) | 10 MB |
-| 🟠 MEDIUM | {light_limit:,} to {heavy_limit - 1:,} | 2 | 50 MB |
-| 🔴 HEAVY | {heavy_limit:,} or more | 3 (last) | 150 MB |
+| 🟢 LIGHT | below {light_limit:,} | 1 (first) | 20 MB |
+| 🟠 MEDIUM | {light_limit:,} to {heavy_limit - 1:,} | 2 | 60 MB |
+| 🔴 HEAVY | {heavy_limit:,} or more | 3 (last) | 170 MB |
 
 **FCFS** runs queries in the order they arrive and gives each one {fcfs_memory} MB.
 

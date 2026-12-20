@@ -1,5 +1,5 @@
 LEVEL_PRIORITY = {"LIGHT": 1, "MEDIUM": 2, "HEAVY": 3}
-LEVEL_MEMORY_MB = {"LIGHT": 10, "MEDIUM": 50, "HEAVY": 150}
+LEVEL_MEMORY_MB = {"LIGHT": 20, "MEDIUM": 60, "HEAVY": 170}
 
 def classify(rows, light_limit=1000, heavy_limit=30000):
     if rows < light_limit:
